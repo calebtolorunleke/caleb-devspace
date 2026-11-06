@@ -95,7 +95,7 @@ const Hero = ({ isDark }) => {
                 isDark ? "from-white" : "from-black"
               } via-stone-500 to-stone-700 bg-clip-text text-xl font-medium text-transparent lg:text-2xl`}
             >
-              Frontend-Focused Full-Stack Software Engineer
+              Full-Stack Software Engineer & Production Systems / SRE
             </motion.p>
 
             <motion.p
