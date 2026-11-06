@@ -425,16 +425,16 @@ import driveora from "../assets/projects/driveora.png";
 import tomato from "../assets/projects/tomato.jpg";
 import drive from "../assets/projects/drive.jpg"; // Ensure you add this image asset to your project!
 
-export const HERO_CONTENT = `Building scalable web applications and reliable production systems. Experienced with React, Next.js, TypeScript, Node.js, REST APIs, CI/CD, AWS, observability, and automation across fintech and enterprise environments.`;
+export const HERO_CONTENT = `Building scalable web applications and high-availability production systems. Experienced across React, Next.js, TypeScript, Node.js, REST APIs, CI/CD, AWS, observability, and automation in fintech and enterprise environments.`;
 
 export const ABOUT_TEXT = `
-I'm a Frontend-Focused Full-Stack Software Engineer with experience building responsive web applications and supporting business-critical production systems.
+I am a Full-Stack Software Engineer and Production Systems / SRE Professional with 5+ years of experience building responsive web applications and maintaining business-critical enterprise systems. Currently, I am pursuing an M.S. in Computer Science at Northeastern University in Vancouver.
 
-My frontend work focuses on React, Next.js, TypeScript, reusable component architecture, responsive design, REST API integration, and application performance. I also bring hands-on experience with CI/CD pipelines, production monitoring, incident investigation, root-cause analysis, automation, and release reliability.
+My engineering background bridges frontend architecture—focusing on React, Next.js, TypeScript, component-driven design, REST API integration, and Lighthouse performance optimization—with deep production reliability expertise. I have managed platforms supporting over 3 million active users at 99.9% uptime while automating operational workflows that saved 15+ hours per week.
 
-This combination allows me to approach software from both the user and operational perspectives: building interfaces that are intuitive and maintainable while considering how applications are deployed, monitored, supported, and improved in production.
+This dual-track perspective allows me to build intuitive, maintainable interfaces while ensuring systems are deployed smoothly, monitored in real time using tools like Dynatrace and Grafana, and engineered for long-term operational resilience.
 
-I enjoy collaborating with engineers, designers, and stakeholders to solve practical problems, improve engineering processes, and deliver reliable software.
+I thrive in collaborative environments where I can work alongside cross-functional teams to solve practical engineering challenges, streamline deployment pipelines, and deliver high-impact software.
 `;
 
 export const EXPERIENCES = [
