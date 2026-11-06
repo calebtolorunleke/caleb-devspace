@@ -423,7 +423,7 @@ import skillPath from "../assets/projects/skillpath.png";
 import spendWise from "../assets/projects/project2.png";
 import driveora from "../assets/projects/driveora.png";
 import tomato from "../assets/projects/tomato.jpg";
-import drive from "../assets/projects/drive.jpg"; // Ensure you add this image asset to your project!
+import drive from "../assets/projects/drive.jpg";
 
 export const HERO_CONTENT = `Building scalable web applications and high-availability production systems. Experienced across React, Next.js, TypeScript, Node.js, REST APIs, CI/CD, AWS, observability, and automation in fintech and enterprise environments.`;
 
@@ -641,8 +641,8 @@ export const PROJECTS = [
       "Vercel",
     ],
 
-    demo: "https://drive-app.vercel.app/", // Update with your actual live demo URL
-    github: "https://github.com/calebtolorunleke/drive", // Update with your repo URL
+    demo: "https://drive-app.vercel.app/",
+    github: "https://github.com/calebtolorunleke/drive",
   },
 
   {
@@ -847,42 +847,32 @@ export const PROJECTS = [
 
 export const education = [
   {
-    school: "Northeastern University",
+    school: "Northeastern University (Vancouver Campus)",
     degree: "Master of Science in Computer Science",
-    period: "2026 - Present",
+    period: "2026 – Present",
   },
   {
-    school: "Obafemi Awolowo University",
-    degree: "PGD Computer Science (Postgraduate)",
-    period: "2023 - 2025",
+    school: "Obafemi Awolowo University (OAU)",
+    degree: "Postgraduate Diploma, Computer Science and Cybersecurity",
+    period: "2023 – 2025",
   },
   {
-    school: "Ekiti State University",
-    degree: "BSc Biotechnology",
-    period: "2014 - 2019",
+    school: "Ekiti State University (EKSU)",
+    degree: "B.Sc., Plant Science and Biotechnology",
+    period: "2014 – 2019",
   },
 ];
 
 export const certifications = [
   {
     title: "AWS Certified Cloud Practitioner",
-    issuer: "Amazon Web Services",
+    issuer: "Amazon Web Services (AWS)",
     year: "2026",
   },
   {
-    title: "Meta Full-Stack Developer Specialization",
+    title: "Meta Front-End Developer Professional Certificate",
     issuer: "Coursera (Meta)",
     year: "2025",
-  },
-  {
-    title: "Full-Stack Developer Certification",
-    issuer: "Tech Studio Academy",
-    year: "2025",
-  },
-  {
-    title: "Frontend Development Certification",
-    issuer: "TechyJaunt",
-    year: "2023",
   },
   {
     title: "Microsoft Certified: Azure Data Fundamentals",
@@ -890,15 +880,15 @@ export const certifications = [
     year: "2023",
   },
   {
-    title: "Google IT Support Professional Certificate",
-    issuer: "Google / Coursera",
+    title: "UiPath RPA Developer Certification",
+    issuer: "UiPath",
     year: "2022",
   },
 ];
 
 export const CONTACT = {
   address: "Vancouver, British Columbia, Canada",
-  phoneNo: "",
+  phoneNo: "+1 236 335 7976",
   email: "calebtolorunleke@yahoo.com",
   linkedin: "https://www.linkedin.com/in/calebtol/",
   github: "https://github.com/calebtolorunleke",
