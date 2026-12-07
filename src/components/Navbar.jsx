@@ -70,7 +70,7 @@ const Navbar = ({ isDark, setIsDark }) => {
           </a>
 
           {/* DESKTOP NAVIGATION */}
-          <div className="hidden items-center gap-7 lg:flex">
+          <div className="hidden items-center gap-7 xl:flex">
             {isHome &&
               navLinks.map((link, index) => (
                 <a
@@ -87,7 +87,7 @@ const Navbar = ({ isDark, setIsDark }) => {
           </div>
 
           {/* DESKTOP ACTIONS */}
-          <div className="hidden items-center gap-5 md:flex">
+          <div className="hidden items-center gap-5 xl:flex">
             <button
               onClick={toggleTheme}
               aria-label="Toggle color theme"
@@ -107,7 +107,7 @@ const Navbar = ({ isDark, setIsDark }) => {
           </div>
 
           {/* MOBILE ACTIONS */}
-          <div className="flex items-center gap-4 md:hidden">
+          <div className="flex items-center gap-4 xl:hidden">
             <button
               onClick={toggleTheme}
               aria-label="Toggle color theme"
@@ -137,7 +137,7 @@ const Navbar = ({ isDark, setIsDark }) => {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden border-t border-[var(--color-border)] bg-[var(--color-background)] md:hidden"
+              className="overflow-hidden border-t border-[var(--color-border)] bg-[var(--color-background)] xl:hidden"
             >
               <div className="flex flex-col items-center gap-7 px-6 py-10">
                 {isHome &&
