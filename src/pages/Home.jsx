@@ -16,9 +16,7 @@ const Home = ({ isDark, setIsDark }) => {
 
       <About />
 
-      <section id="experience" className="scroll-mt-24">
-        <Experience isDark={isDark} />
-      </section>
+      <Experience isDark={isDark} />
 
       <section id="projects" className="scroll-mt-24">
         <Projects isDark={isDark} setIsDark={setIsDark} />
