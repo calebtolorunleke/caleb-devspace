@@ -6,6 +6,7 @@ import Experience from "../components/Experience";
 import Educerts from "../components/Educerts";
 import Contact from "../components/Contact";
 import Technologies from "../components/Technologies";
+import OtherProjects from "../components/OtherProjects";
 
 const Home = ({ isDark, setIsDark }) => {
   return (
@@ -20,6 +21,7 @@ const Home = ({ isDark, setIsDark }) => {
 
       <section id="projects" className="scroll-mt-24">
         <Projects isDark={isDark} setIsDark={setIsDark} />
+        <OtherProjects isDark={isDark} setIsDark={setIsDark} />
       </section>
 
       <Technologies />
