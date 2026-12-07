@@ -5,12 +5,23 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { MdDarkMode, MdLightMode } from "react-icons/md";
 
+const navLinks = [
+  { id: "about-me", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "educerts", label: "Education" },
+  { id: "contact", label: "Contact" },
+];
+
 const Navbar = ({ isDark, setIsDark }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
   const location = useLocation();
 
   useEffect(() => {
+    if (location.pathname !== "/") return;
+
     const sections = document.querySelectorAll("section[id]");
 
     const observer = new IntersectionObserver(
@@ -21,216 +32,203 @@ const Navbar = ({ isDark, setIsDark }) => {
           }
         });
       },
-      {
-        threshold: 0.4,
-      }
+      { threshold: 0.35 },
     );
 
     sections.forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
-  }, []);
+  }, [location.pathname]);
 
-  const navLinkClass = (section) =>
-    `relative text-sm transition duration-300 ${
-      isDark ? "text-white" : "text-black"
-    } ${activeSection === section ? "font-bold" : "hover:font-bold"}`;
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
 
-  const updateMode = () => {
-    setIsDark((prev) => !prev);
+  const toggleTheme = () => {
+    setIsDark((previous) => !previous);
   };
 
+  const linkStyle = (id) =>
+    `relative font-mono text-xs tracking-wide transition-colors duration-300 ${
+      activeSection === id
+        ? "text-[var(--color-accent)]"
+        : "text-[var(--color-text)] hover:text-[var(--color-accent)]"
+    }`;
+
+  const isHome = location.pathname === "/";
+
   return (
-    <nav
-      className={`${
-        isDark ? "border-white/10 bg-black/70" : "border-black/10 bg-white/70"
-      } fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-xl`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-        {/* Logo */}
-        <a
-          href="/"
-          className={`${
-            isDark ? "text-white" : "text-black"
-          } text-2xl font-bold tracking-tight`}
-        >
-          Caleb<span className="text-purple-500">.</span>
-        </a>
+    <>
+      {/* MAIN NAVIGATION */}
+      <nav className="fixed inset-x-0 top-0 z-50 border-b border-[var(--color-border)]/60 bg-[var(--color-background)]/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-12">
+          {/* LOGO */}
+          <a
+            href="/"
+            className="text-2xl font-bold tracking-tight text-[var(--color-heading)]"
+          >
+            Caleb<span className="text-[var(--color-accent)]">.</span>
+          </a>
 
-        {/* Desktop Links */}
-        {location.pathname !== "/more-projects" && (
-          <div className="hidden items-center gap-8 md:flex">
-            {["about", "projects", "experience", "educerts"].map((section) => (
-              <a
-                key={section}
-                href={`#${section}`}
-                className={navLinkClass(section)}
-              >
-                {section === "educerts"
-                  ? "Credentials"
-                  : section.charAt(0).toUpperCase() + section.slice(1)}
-                {activeSection === section && (
-                  <span className="absolute -bottom-2 left-0 h-[2px] w-full bg-purple-500" />
-                )}
-              </a>
-            ))}
+          {/* DESKTOP NAVIGATION */}
+          <div className="hidden items-center gap-7 xl:flex">
+            {isHome &&
+              navLinks.map((link, index) => (
+                <a
+                  key={link.id}
+                  href={`/#${link.id}`}
+                  className={linkStyle(link.id)}
+                >
+                  <span className="mr-1 text-[var(--color-accent)]">
+                    0{index + 1}.
+                  </span>
+                  {link.label}
+                </a>
+              ))}
           </div>
-        )}
 
-        {/* Desktop Right Actions */}
-        <div className="hidden items-center gap-4 md:flex">
-          <button
-            onClick={updateMode}
-            className="text-xl transition hover:scale-110"
-            aria-label="Toggle Dark Mode"
-          >
-            {isDark ? (
-              <MdLightMode className="text-stone-400 hover:text-white" />
-            ) : (
-              <MdDarkMode className="text-black/70 hover:text-black" />
-            )}
-          </button>
+          {/* DESKTOP ACTIONS */}
+          <div className="hidden items-center gap-5 xl:flex">
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle color theme"
+              className="text-xl text-[var(--color-muted)] transition hover:text-[var(--color-accent)]"
+            >
+              {isDark ? <MdLightMode /> : <MdDarkMode />}
+            </button>
 
-          <a
-            href="/Caleb_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${
-              isDark
-                ? "text-stone-300 hover:text-white"
-                : "text-black/70 hover:text-black"
-            } flex items-center gap-2 rounded-full border border-stone-500 px-4 py-2 text-sm transition hover:border-purple-500`}
-          >
-            <HiOutlineDocumentText />
-            Resume
-          </a>
+            <a
+              href="/Caleb_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded border border-[var(--color-accent)] px-4 py-2 font-mono text-xs text-[var(--color-accent)] transition hover:bg-[var(--color-accent)]/10"
+            >
+              Resume
+            </a>
+          </div>
 
-          <a
-            href="https://github.com/calebtolorunleke"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${
-              isDark
-                ? "text-stone-300 hover:text-white"
-                : "text-black/70 hover:text-black"
-            } text-xl transition hover:scale-110`}
-          >
-            <FaGithub />
-          </a>
+          {/* MOBILE ACTIONS */}
+          <div className="flex items-center gap-4 xl:hidden">
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle color theme"
+              className="text-xl text-[var(--color-muted)]"
+            >
+              {isDark ? <MdLightMode /> : <MdDarkMode />}
+            </button>
 
-          <a
-            href="https://www.linkedin.com/in/calebtol/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${
-              isDark
-                ? "text-stone-300 hover:text-white"
-                : "text-black/70 hover:text-black"
-            } text-xl transition hover:scale-110`}
-          >
-            <FaLinkedin />
-          </a>
+            <button
+              onClick={() => setIsOpen((previous) => !previous)}
+              aria-label={
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+              }
+              aria-expanded={isOpen}
+              className="text-2xl text-[var(--color-accent)]"
+            >
+              {isOpen ? <HiX /> : <HiOutlineMenuAlt3 />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Action Controls */}
-        <div className="flex items-center gap-3 md:hidden">
-          <button
-            onClick={updateMode}
-            className="text-xl"
-            aria-label="Toggle Dark Mode"
-          >
-            {isDark ? (
-              <MdLightMode className="text-stone-400" />
-            ) : (
-              <MdDarkMode className="text-black/70" />
-            )}
-          </button>
-
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className={`text-3xl ${isDark ? "text-white" : "text-black"}`}
-            aria-label="Toggle Navigation Menu"
-          >
-            {isOpen ? <HiX /> : <HiOutlineMenuAlt3 />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.2 }}
-            className={`border-t px-6 py-6 md:hidden ${
-              isDark
-                ? "border-stone-800 bg-black text-stone-300"
-                : "border-stone-200 bg-white text-stone-700"
-            }`}
-          >
-            <div className="flex flex-col gap-6">
-              {location.pathname !== "/more-projects" && (
-                <div className="flex flex-col gap-6">
-                  {[
-                    { id: "about", label: "About" },
-                    { id: "projects", label: "Projects" },
-                    { id: "experience", label: "Experience" },
-                    { id: "educerts", label: "Credentials" },
-                  ].map((item) => (
+        {/* MOBILE MENU */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.25 }}
+              className="overflow-hidden border-t border-[var(--color-border)] bg-[var(--color-background)] xl:hidden"
+            >
+              <div className="flex flex-col items-center gap-7 px-6 py-10">
+                {isHome &&
+                  navLinks.map((link, index) => (
                     <a
-                      key={item.id}
-                      href={`#${item.id}`}
+                      key={link.id}
+                      href={`/#${link.id}`}
                       onClick={() => setIsOpen(false)}
-                      className={`${
-                        activeSection === item.id
-                          ? "font-bold text-purple-500"
-                          : isDark
-                          ? "text-stone-300"
-                          : "text-stone-700"
-                      }`}
+                      className={linkStyle(link.id)}
                     >
-                      {item.label}
+                      <span className="mr-2 text-[var(--color-accent)]">
+                        0{index + 1}.
+                      </span>
+                      {link.label}
                     </a>
                   ))}
+
+                <a
+                  href="/Caleb_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded border border-[var(--color-accent)] px-5 py-3 font-mono text-xs text-[var(--color-accent)]"
+                >
+                  <HiOutlineDocumentText />
+                  Resume
+                </a>
+
+                <div className="flex gap-7 pt-2 text-xl text-[var(--color-muted)]">
+                  <a
+                    href="https://github.com/calebtolorunleke"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                  >
+                    <FaGithub />
+                  </a>
+
+                  <a
+                    href="https://www.linkedin.com/in/calebtol/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                  >
+                    <FaLinkedin />
+                  </a>
                 </div>
-              )}
-
-              <a
-                href="/Caleb_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-purple-500"
-              >
-                <HiOutlineDocumentText />
-                Resume
-              </a>
-
-              <div className="flex items-center gap-5 pt-2 text-2xl">
-                <a
-                  href="https://github.com/calebtolorunleke"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={isDark ? "text-stone-400 hover:text-white" : "text-stone-600 hover:text-black"}
-                >
-                  <FaGithub />
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/calebtol/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={isDark ? "text-stone-400 hover:text-white" : "text-stone-600 hover:text-black"}
-                >
-                  <FaLinkedin />
-                </a>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+
+      {/* LEFT SOCIAL RAIL */}
+      <div className="fixed bottom-0 left-8 z-40 hidden flex-col items-center gap-6 lg:flex">
+        <a
+          href="https://github.com/calebtolorunleke"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          className="text-xl text-[var(--color-muted)] transition hover:-translate-y-1 hover:text-[var(--color-accent)]"
+        >
+          <FaGithub />
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/calebtol/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          className="text-xl text-[var(--color-muted)] transition hover:-translate-y-1 hover:text-[var(--color-accent)]"
+        >
+          <FaLinkedin />
+        </a>
+
+        <div className="h-24 w-px bg-[var(--color-muted)]/50" />
+      </div>
+
+      {/* RIGHT EMAIL RAIL */}
+      <div className="fixed bottom-0 right-8 z-40 hidden flex-col items-center gap-6 lg:flex">
+        <a
+          href="mailto:calebtolorunleke@yahoo.com"
+          className="font-mono text-xs tracking-widest text-[var(--color-muted)] transition hover:-translate-y-1 hover:text-[var(--color-accent)]"
+          style={{ writingMode: "vertical-rl" }}
+        >
+          calebtolorunleke@yahoo.com
+        </a>
+
+        <div className="h-24 w-px bg-[var(--color-muted)]/50" />
+      </div>
+    </>
   );
 };
 

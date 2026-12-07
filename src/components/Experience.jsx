@@ -1,102 +1,126 @@
+
+import { useState } from "react";
 import { EXPERIENCES } from "../constants";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
-const Experience = ({ isDark }) => {
+const Experience = () => {
+  const [activeExperience, setActiveExperience] = useState(0);
+
+  const experience = EXPERIENCES[activeExperience];
+
   return (
-    <section id="experience" className="pb-24 px-6">
-      <motion.h2
-        initial={{ opacity: 0, y: -40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className={`mb-20 text-center text-4xl font-semibold tracking-tight ${
-          !isDark && "text-stone-900"
-        }`}
-      >
-        Experience
-      </motion.h2>
+    <section id="experience" className="py-20 md:py-24">
+      <div className="mx-auto max-w-4xl lg:ml-[8%] lg:mr-0">
+        {/* SECTION HEADING */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-10 flex items-center gap-4"
+        >
+          <h2 className="whitespace-nowrap text-xl font-semibold tracking-tight text-[var(--color-heading)] sm:text-2xl">
+            <span className="mr-2 font-mono text-sm font-normal text-[var(--color-accent)]">
+              03.
+            </span>
+            Where I've Worked
+          </h2>
 
-      <div className="mx-auto max-w-5xl">
-        {EXPERIENCES.map((experience, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className={`group relative border-l pl-8 pb-16 ${
-              isDark ? "border-stone-800" : "border-stone-300"
-            }`}
+          <div className="h-px w-full max-w-xs bg-[var(--color-border)]" />
+        </motion.div>
+
+        {/* EXPERIENCE TABS AND CONTENT */}
+        <div className="grid gap-8 md:grid-cols-[180px_1fr] md:gap-10">
+          {/* COMPANY NAVIGATION */}
+          <div
+            role="tablist"
+            aria-label="Companies I've worked with"
+            className="flex overflow-x-auto border-b border-[var(--color-border)] md:block md:overflow-visible md:border-b-0 md:border-l"
           >
-            {/* Timeline dot */}
-            <div
-              className={`absolute -left-[9px] top-2 h-4 w-4 rounded-full border-4 transition-all duration-300 ${
-                isDark
-                  ? "border-black bg-stone-400 group-hover:bg-white"
-                  : "border-white bg-stone-500 group-hover:bg-stone-900"
-              }`}
-            />
+            {EXPERIENCES.map((item, index) => (
+              <button
+                key={item.company}
+                id={`experience-tab-${index}`}
+                type="button"
+                role="tab"
+                aria-selected={activeExperience === index}
+                aria-controls={`experience-panel-${index}`}
+                onClick={() => setActiveExperience(index)}
+                className={`relative shrink-0 whitespace-nowrap px-4 py-3 text-left font-mono text-xs transition-colors duration-200 md:w-full md:border-b-0 md:px-5 md:py-3 ${
+                  activeExperience === index
+                    ? "text-[var(--color-accent)]"
+                    : "text-[var(--color-muted)] hover:bg-[var(--color-surface)] hover:text-[var(--color-heading)]"
+                }`}
+              >
+                {item.company}
 
-            {/* Year */}
-            <p
-              className={`mb-3 text-sm tracking-wide font-medium ${
-                isDark ? "text-stone-500" : "text-stone-600"
-              }`}
-            >
-              {experience.year}
-            </p>
-
-            {/* Role */}
-            <h3
-              className={`text-2xl font-semibold ${
-                isDark ? "text-white" : "text-stone-900"
-              }`}
-            >
-              {experience.role}
-            </h3>
-
-            {/* Company */}
-            <p
-              className={`mt-1 text-base font-medium ${
-                isDark ? "text-stone-400" : "text-indigo-600"
-              }`}
-            >
-              {experience.company}
-            </p>
-
-            {/* Description */}
-            <ul className="mt-5 max-w-3xl space-y-3">
-              {experience.description.map((item) => (
-                <li
-                  key={item}
-                  className={`flex items-start gap-3 leading-7 ${
-                    isDark ? "text-stone-300" : "text-stone-700"
-                  }`}
-                >
-                  <span
-                    className={`mt-3 h-1.5 w-1.5 rounded-full flex-shrink-0 ${
-                      isDark ? "bg-stone-400" : "bg-stone-500"
-                    }`}
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            {/* Tech stack */}
-            <div className="mt-5 flex flex-wrap gap-2">
-              {experience.technologies.map((tech, i) => (
                 <span
-                  key={i}
-                  className={`text-sm ${
-                    isDark ? "text-stone-500" : "text-stone-600"
+                  className={`absolute bottom-0 left-0 h-0.5 w-full bg-[var(--color-accent)] transition-transform duration-200 md:bottom-0 md:left-0 md:h-full md:w-0.5 ${
+                    activeExperience === index
+                      ? "scale-100"
+                      : "scale-0"
                   }`}
-                >
-                  {tech}
-                  {i !== experience.technologies.length - 1 && " •"}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        ))}
+                />
+              </button>
+            ))}
+          </div>
+
+          {/* SELECTED EXPERIENCE */}
+          <div className="min-h-[350px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeExperience}
+                id={`experience-panel-${activeExperience}`}
+                role="tabpanel"
+                aria-labelledby={`experience-tab-${activeExperience}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+              >
+                <h3 className="text-lg font-semibold leading-snug text-[var(--color-heading)] sm:text-xl">
+                  {experience.role}{" "}
+                  <span className="text-[var(--color-accent)]">
+                    @ {experience.company}
+                  </span>
+                </h3>
+
+                <p className="mt-2 font-mono text-xs text-[var(--color-muted)]">
+                  {experience.year}
+                </p>
+
+                <p className="mt-1 text-xs text-[var(--color-muted)]">
+                  {experience.location}
+                </p>
+
+                <ul className="mt-6 space-y-4">
+                  {experience.description.map((item, index) => (
+                    <li
+                      key={index}
+                      className="flex items-start gap-3 text-sm leading-relaxed text-[var(--color-text)]"
+                    >
+                      <span className="mt-1 shrink-0 text-[var(--color-accent)]">
+                        ▹
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
+                  {experience.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-[11px] text-[var(--color-muted)]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
     </section>
   );
