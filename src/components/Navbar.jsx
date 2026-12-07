@@ -6,11 +6,12 @@ import { useLocation } from "react-router-dom";
 import { MdDarkMode, MdLightMode } from "react-icons/md";
 
 const navLinks = [
-  { id: "about", label: "About" },
+  { id: "about-me", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
+  { id: "educerts", label: "Education" },
+  { id: "contact", label: "Contact" },
 ];
 
 const Navbar = ({ isDark, setIsDark }) => {

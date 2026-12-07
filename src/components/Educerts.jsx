@@ -3,7 +3,7 @@ import { education, certifications } from "../constants/index";
 
 const Educerts = () => {
   return (
-    <section id="educerts" className="py-20 md:py-24">
+    <section id="education" className="py-20 md:py-24">
       <div className="mx-auto max-w-4xl lg:ml-[8%] lg:mr-0">
         <motion.div
           initial={{ opacity: 0, y: 15 }}
