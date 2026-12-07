@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import Home from "./pages/Home";
+import Archives from "./components/Archives";
 
 const App = () => {
   const [isDark, setIsDark] = useState(() => {
@@ -47,6 +48,11 @@ const App = () => {
             <Route
               path="/"
               element={<Home isDark={isDark} setIsDark={setIsDark} />}
+            />
+
+            <Route
+              path="/archives"
+              element={<Archives isDark={isDark} setIsDark={setIsDark} />}
             />
 
             <Route
