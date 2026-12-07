@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 
 const skillGroups = [
@@ -7,16 +6,38 @@ const skillGroups = [
     skills: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
   },
   {
-    title: "Backend",
-    skills: ["Node.js", "Express", "REST APIs", "MongoDB", "PostgreSQL", "Redis"],
+    title: "Backend & APIs",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "Python",
+      "REST APIs",
+      "MongoDB",
+      "PostgreSQL",
+    ],
   },
   {
-    title: "Tools & Platforms",
-    skills: ["Git", "GitHub", "Docker", "AWS", "CI/CD", "Jenkins"],
+    title: "Cloud & DevOps",
+    skills: [
+      "AWS",
+      "Azure",
+      "Docker",
+      "Terraform",
+      "Git",
+      "GitHub Actions",
+      "Jenkins",
+    ],
   },
   {
-    title: "Reliability & Operations",
-    skills: ["Dynatrace", "Grafana", "Monitoring", "Automation", "Incident Management"],
+    title: "Reliability & Observability",
+    skills: [
+      "Dynatrace",
+      "Grafana",
+      "Monitoring",
+      "Incident Management",
+      "Automation",
+      "PowerShell",
+    ],
   },
 ];
 
@@ -41,7 +62,7 @@ const Technologies = () => {
           <div className="h-px w-full max-w-xs bg-[var(--color-border)]" />
         </motion.div>
 
-        <div className="grid gap-8 sm:grid-cols-2">
+        <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
           {skillGroups.map((group, index) => (
             <motion.div
               key={group.title}
