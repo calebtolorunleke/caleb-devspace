@@ -1,4 +1,3 @@
-import React from "react";
 import Hero from "../components/Hero";
 import About from "../components/About";
 import Projects from "../components/Projects";
@@ -8,31 +7,19 @@ import Contact from "../components/Contact";
 import Technologies from "../components/Technologies";
 import OtherProjects from "../components/OtherProjects";
 
-const Home = ({ isDark, setIsDark }) => {
+const Home = () => {
   return (
     <>
-      <section id="about" className="scroll-mt-24">
-        <Hero isDark={isDark} setIsDark={setIsDark} />
-      </section>
-
+      <Hero />
       <About />
+      <Experience />
 
-      <Experience isDark={isDark} />
-
-      <section id="projects" className="scroll-mt-24">
-        <Projects isDark={isDark} setIsDark={setIsDark} />
-        <OtherProjects isDark={isDark} setIsDark={setIsDark} />
-      </section>
+      <Projects />
+      <OtherProjects />
 
       <Technologies />
-
-      <section id="educert" className="scroll-mt-24">
-        <Educerts isDark={isDark} />
-      </section>
-
-      <section id="contact" className="scroll-mt-24">
-        <Contact isDark={isDark} />
-      </section>
+      <Educerts />
+      <Contact />
     </>
   );
 };
