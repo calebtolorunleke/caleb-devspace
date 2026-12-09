@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { useEffect, useState } from "react";
 
@@ -7,6 +7,16 @@ import Projects from "./components/Projects";
 import Home from "./pages/Home";
 import Archives from "./components/Archives";
 import Preloader from "./components/Preloader";
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
 
 const App = () => {
   const [isDark, setIsDark] = useState(() => {
@@ -28,9 +38,9 @@ const App = () => {
   useEffect(() => {
     if (!showPreloader) return;
 
-    const exitTimer = window.setTimeout(() => setPreloaderExiting(true), 1700);
+    const exitTimer = window.setTimeout(() => setPreloaderExiting(true), 600);
 
-    const removeTimer = window.setTimeout(() => setShowPreloader(false), 1050);
+    const removeTimer = window.setTimeout(() => setShowPreloader(false), 750);
 
     return () => {
       window.clearTimeout(exitTimer);
@@ -51,6 +61,7 @@ const App = () => {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       {showPreloader && <Preloader isExiting={preloaderExiting} />}
       <div className="min-h-screen overflow-x-hidden bg-[var(--color-background)] text-[var(--color-text)] antialiased transition-colors duration-300">
         {/* BACKGROUND */}
