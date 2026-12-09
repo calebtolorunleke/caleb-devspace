@@ -413,9 +413,6 @@
 //   github: "https://github.com/calebtolorunleke",
 // };
 
-
-
-
 import moon from "../assets/projects/moon.png";
 import eventra from "../assets/projects/eventra.png";
 import quickDine from "../assets/projects/quickdine.png";
@@ -720,7 +717,7 @@ export const PROJECTS = [
     category: "Full-Stack · Food Technology",
     role: "Full-Stack Developer",
     status: "Featured",
-    featured: true,
+    featured: false,
     image: tomato,
 
     description:

@@ -114,7 +114,11 @@ const FeaturedProject = ({ project, index }) => {
 
 const Projects = () => {
   // Driveora, Drive and Moon
-  const featuredProjects = PROJECTS.slice(0, 3);
+
+  const featuredProjects = PROJECTS.filter((project) => project.featured).slice(
+    0,
+    3,
+  );
 
   return (
     <section id="projects" className="py-20 md:py-24">
