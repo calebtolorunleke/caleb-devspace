@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="1024" height="1024" fill="none">
+  <g id="ca-monogram" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path id="monogram-c" d="M 142 52 A 64 64 0 1 0 142 148" />
+    <path id="monogram-a" d="M 62 156 L 104 42 L 146 156 M 78 122 L 130 122" />
+  </g>
+</svg>

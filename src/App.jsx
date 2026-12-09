@@ -28,9 +28,9 @@ const App = () => {
   useEffect(() => {
     if (!showPreloader) return;
 
-    const exitTimer = window.setTimeout(() => setPreloaderExiting(true), 900);
+    const exitTimer = window.setTimeout(() => setPreloaderExiting(true), 1700);
 
-    const removeTimer = window.setTimeout(() => setShowPreloader(false), 1250);
+    const removeTimer = window.setTimeout(() => setShowPreloader(false), 1050);
 
     return () => {
       window.clearTimeout(exitTimer);
