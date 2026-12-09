@@ -40,10 +40,6 @@ const Navbar = ({ isDark, setIsDark }) => {
     return () => observer.disconnect();
   }, [location.pathname]);
 
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
-
   const toggleTheme = () => {
     setIsDark((previous) => !previous);
   };
