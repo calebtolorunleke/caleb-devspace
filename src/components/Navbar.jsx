@@ -66,7 +66,7 @@ const Navbar = ({ isDark, setIsDark }) => {
           </a>
 
           {/* DESKTOP NAVIGATION */}
-          <div className="hidden items-center gap-7 xl:flex">
+          <div className="hidden items-center gap-7 lg:flex">
             {isHome &&
               navLinks.map((link, index) => (
                 <a
@@ -83,7 +83,7 @@ const Navbar = ({ isDark, setIsDark }) => {
           </div>
 
           {/* DESKTOP ACTIONS */}
-          <div className="hidden items-center gap-5 xl:flex">
+          <div className="hidden items-center gap-5 lg:flex">
             <button
               onClick={toggleTheme}
               aria-label="Toggle color theme"
@@ -103,11 +103,11 @@ const Navbar = ({ isDark, setIsDark }) => {
           </div>
 
           {/* MOBILE ACTIONS */}
-          <div className="flex items-center gap-4 xl:hidden">
+          <div className="flex items-center gap-1 lg:hidden">
             <button
               onClick={toggleTheme}
               aria-label="Toggle color theme"
-              className="text-xl text-[var(--color-muted)]"
+              className="flex h-12 w-12 items-center justify-center text-2xl text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)]"
             >
               {isDark ? <MdLightMode /> : <MdDarkMode />}
             </button>
@@ -118,7 +118,7 @@ const Navbar = ({ isDark, setIsDark }) => {
                 isOpen ? "Close navigation menu" : "Open navigation menu"
               }
               aria-expanded={isOpen}
-              className="text-2xl text-[var(--color-accent)]"
+              className="flex h-12 w-12 items-center justify-center text-3xl text-[var(--color-accent)] transition-colors"
             >
               {isOpen ? <HiX /> : <HiOutlineMenuAlt3 />}
             </button>
