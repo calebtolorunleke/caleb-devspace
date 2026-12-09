@@ -301,7 +301,7 @@ export const PROJECTS = [
     title: "Tomato — Full-Stack Food Delivery & Ordering Platform",
     category: "Full-Stack · Food Technology",
     role: "Full-Stack Developer",
-    status: "Featured",
+    status: "Live",
     featured: false,
     image: tomato,
 

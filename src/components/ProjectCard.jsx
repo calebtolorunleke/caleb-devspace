@@ -33,6 +33,10 @@ const ProjectCard = ({ project }) => {
         </div>
       </div>
 
+      <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[var(--color-accent)]">
+        {project.status}
+      </p>
+
       <h3 className="mb-3 text-lg font-semibold text-[var(--color-heading)] transition-colors group-hover:text-[var(--color-accent)]">
         {project.title.split(" — ")[0]}
       </h3>
