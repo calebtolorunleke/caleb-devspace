@@ -6,7 +6,7 @@ const Hero = () => {
   return (
     <section
       id="about"
-      className="flex min-h-[calc(100svh-7rem)] items-center py-16 md:py-20"
+      className="flex min-h-[calc(100svh-5rem)] items-center py-10 sm:py-12 md:min-h-[calc(100svh-5rem)] md:items-start md:justify-center md:py-20 lg:min-h-[calc(100svh-7rem)] lg:items-center lg:py-20"
     >
       <div className="mx-auto w-full max-w-4xl lg:ml-[8%] lg:mr-0">
         <motion.div
