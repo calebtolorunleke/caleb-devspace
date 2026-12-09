@@ -60,9 +60,19 @@ const Navbar = ({ isDark, setIsDark }) => {
           {/* LOGO */}
           <a
             href="/"
-            className="text-2xl font-bold tracking-tight text-[var(--color-heading)]"
+            aria-label="Caleb Adebayo home"
+            className="inline-flex items-center gap-0"
           >
-            Caleb<span className="text-[var(--color-accent)]">.</span>
+            <img
+              src={
+                isDark ? "/logo/ca-logo-white.png" : "/logo/ca-logo-dark.png"
+              }
+              alt=""
+              className="h-12 w-12 object-contain"
+            />
+            <span className="-ml-3 -mt-0.5 text-3xl font-bold leading-none text-[var(--color-accent)]">
+              .
+            </span>
           </a>
 
           {/* DESKTOP NAVIGATION */}

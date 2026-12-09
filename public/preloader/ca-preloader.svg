@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+  <style>
+    .ca-c {
+      stroke-dasharray: 340;
+      stroke-dashoffset: 340;
+      animation: drawC 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .ca-a {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawA 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    }
+    @keyframes drawC {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes drawA {
+      to { stroke-dashoffset: 0; }
+    }
+  </style>
+  <g id="preloader-group" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path id="preloader-c" class="ca-c" d="M 142 52 A 64 64 0 1 0 142 148" />
+    <path id="preloader-a" class="ca-a" d="M 62 156 L 104 42 L 146 156 M 78 122 L 130 122" />
+  </g>
+</svg>

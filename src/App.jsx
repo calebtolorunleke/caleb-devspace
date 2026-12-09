@@ -6,6 +6,7 @@ import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import Home from "./pages/Home";
 import Archives from "./components/Archives";
+import Preloader from "./components/Preloader";
 
 const App = () => {
   const [isDark, setIsDark] = useState(() => {
@@ -18,6 +19,24 @@ const App = () => {
     // Use the visitor's system preference on their first visit.
     return window.matchMedia("(prefers-color-scheme: dark)").matches;
   });
+
+  const [showPreloader, setShowPreloader] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [preloaderExiting, setPreloaderExiting] = useState(false);
+
+  useEffect(() => {
+    if (!showPreloader) return;
+
+    const exitTimer = window.setTimeout(() => setPreloaderExiting(true), 1700);
+
+    const removeTimer = window.setTimeout(() => setShowPreloader(false), 1050);
+
+    return () => {
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, [showPreloader]);
 
   useEffect(() => {
     // Apply the selected theme to the entire document.
@@ -32,6 +51,7 @@ const App = () => {
 
   return (
     <BrowserRouter>
+      {showPreloader && <Preloader isExiting={preloaderExiting} />}
       <div className="min-h-screen overflow-x-hidden bg-[var(--color-background)] text-[var(--color-text)] antialiased transition-colors duration-300">
         {/* BACKGROUND */}
         <div className="pointer-events-none fixed inset-0 -z-10">
