@@ -8,9 +8,8 @@ import { MdDarkMode, MdLightMode } from "react-icons/md";
 const navLinks = [
   { id: "about-me", label: "About" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "educerts", label: "Education" },
+  { id: "projects", label: "Work" },
+  { id: "skills", label: "Background" },
   { id: "contact", label: "Contact" },
 ];
 
