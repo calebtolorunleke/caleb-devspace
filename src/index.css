@@ -157,14 +157,14 @@ button {
 }
 
 .preloader__path--c {
-  stroke-width: 15;
+  stroke-width: 10;
   stroke-dasharray: 340;
   stroke-dashoffset: 340;
   animation: preloader-draw 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .preloader__path--a {
-  stroke-width: 15;
+  stroke-width: 10;
   stroke-dasharray: 420;
   stroke-dashoffset: 420;
   animation: preloader-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;

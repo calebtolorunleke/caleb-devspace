@@ -6,6 +6,7 @@ import spendWise from "../assets/projects/project2.webp";
 import driveora from "../assets/projects/driveora.webp";
 import tomato from "../assets/projects/tomato.webp";
 import drive from "../assets/projects/drive.webp";
+import skyOsci from "../assets/projects/skyosci.webp";
 
 export const HERO_CONTENT = `Building scalable web applications and high-availability production systems. Experienced across React, Next.js, TypeScript, Node.js, REST APIs, CI/CD, AWS, observability, and automation in fintech and enterprise environments.`;
 
@@ -424,6 +425,41 @@ export const PROJECTS = [
 
     demo: "https://spending-wise.vercel.app/",
     github: "https://github.com/calebtolorunleke/spendwise",
+  },
+
+  {
+    id: 9,
+    slug: "skyosci",
+    title: "SkyOsci — Real-Time Weather Intelligence",
+    category: "Frontend · Weather Technology",
+    role: "Frontend Developer",
+    status: "Supporting Project",
+    featured: false,
+    image: skyOsci,
+
+    description:
+      "Built a responsive, location-aware weather application using React and TypeScript, integrating Open-Meteo APIs to retrieve current weather conditions and five-day forecasts through city search and browser geolocation.",
+
+    highlights: [
+      "Integrated the Open-Meteo Geocoding API to support location search and retrieve matching city coordinates for weather requests.",
+      "Implemented weather-data services and TypeScript interfaces to retrieve, structure, and map current conditions and five-day forecast data from the Open-Meteo Forecast API.",
+      "Integrated browser geolocation to support location-based weather retrieval, with application states for loading, errors, and weather-data presentation.",
+    ],
+
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS v4",
+      "Open-Meteo APIs",
+      "REST APIs",
+      "Browser Geolocation API",
+      "Git",
+      "GitHub",
+    ],
+
+    demo: "",
+    github: "https://github.com/calebtolorunleke/skyosci",
   },
 ];
 
