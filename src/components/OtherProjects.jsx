@@ -4,7 +4,10 @@ import { PROJECTS } from "../constants/index";
 import ProjectCard from "./ProjectCard";
 
 const OtherProjects = () => {
-  const otherProjects = PROJECTS.slice(3, 6);
+  const otherProjects = PROJECTS.filter((project) => !project.featured).slice(
+    0,
+    3,
+  );
 
   return (
     <section className="pb-20 md:pb-24">
