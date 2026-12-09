@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import profilePic from "../assets/calebProfile.jpg";
+import profilePic from "../assets/calebProfile.webp";
 
 const About = () => {
   const highlight =
