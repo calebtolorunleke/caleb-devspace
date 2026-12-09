@@ -35,7 +35,7 @@ const Educerts = () => {
             </h3>
 
             <div className="space-y-7">
-              {education.map((edu, index) => (
+              {education.map((edu) => (
                 <div
                   key={edu.school}
                   className="border-l border-[var(--color-border)] pl-5"
